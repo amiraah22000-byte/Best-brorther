@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amira & Ahmed’s Time Machine</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffcf1a radial-gradient(#ff8a1f 22%,transparent 24%) 0 0/18px 18px;color:#201a4d;font:19px/1.5 'Comic Neue',cursive;text-align:center}
+main{max-width:28rem;margin:auto;padding:1.5rem 1rem}
+article{background:#fffaf0;border:5px solid #111;border-radius:4px;box-shadow:10px 10px 0 #111;padding:.8rem}
+h1{font:2.3rem/1.1 Bangers,Impact,sans-serif;letter-spacing:1px;background:#e8283c;color:#fff;border:4px solid #111;padding:.4rem;transform:rotate(-2deg);text-shadow:3px 3px 0 #111}
+.art{font-size:4.2rem;background:#35c2ff repeating-conic-gradient(#35c2ff 0 10deg,#8ddcff 10deg 20deg);border:4px solid #111;padding:2.2rem 0}
+#t{background:#fff;color:#111;border:4px solid #111;border-radius:1.5rem;padding:.8rem}
+img{max-width:100%;max-height:65vh;border:5px solid #111;transform:rotate(-2deg)}
+button{font:1.4rem Bangers,Impact,sans-serif;letter-spacing:1px;padding:.7rem 1.4rem;margin:.9rem .3rem 0;background:#1f3fd1;color:#fff;border:4px solid #111;border-radius:6px;box-shadow:5px 5px 0 #111;cursor:pointer}
+button:disabled{opacity:.4}
+</style></head><body><main>
+<article aria-live="polite"><div id="art"></div><h1 id="h"></h1><p id="t"></p></article>
+<button id="b">Back</button><button id="n"></button>
+</main><script>
+const P=[
+['🚀👧👦','Amira & Ahmed’s Time Machine','New Year’s Eve 2026. Amira and her brother Ahmed found a time machine. Ahmed pressed every button, of course.','Start the trip'],
+['🕹️👾😂','Stop 1: Atari Days','We landed in front of our old Atari. “It’s my turn!” was shouted about a million times. The joystick still hasn’t recovered.'],
+['⛺🔦🤫','Stop 2: Blanket Kingdom','One blanket, two chairs and we had a palace. Top secret meetings only. Grown-ups were not allowed, until the roof fell on our heads.'],
+['🦸‍♂️🕷️😱','Stop 3: The Rescue','Big problem! Before I could even scream, my personal hero was there. He saves me from everything.'],
+['🎉🙈🎈','Stop 4: Surprise!','Just when I thought it was a normal day, he jumped out with another surprise. He never runs out.'],
+['🎁🎁🎁','Stop 5: Gifts','The time machine got too heavy to fly. The reason? All the gifts he keeps bringing me.'],
+['🎁','Ahmed, open your gift!','Tap the button to get your coupon.'],
+['🏆🥇😎','Official Certificate','This certifies that Ahmed is the Best Brother of 2026. Skills: rescuing, surprising, gift delivery and losing at Atari (allegedly). Signed: Amira, Head of the Sister Committee.'],
+['👶🍼🥹','Next stop: 2027','Ahmed, you’re going to be a dad! You saved me, played with me and spoiled me with surprises. Now one very lucky little one gets the best hero ever. I can’t wait to be the aunt who teaches your baby all your secrets.'],
+['PHOTO','Back to today','Happy New Year, Ahmed! My playmate, my rescuer and my favorite surprise. In every time, I’d choose you as my brother. Love, Amira 💙','Read again']];
+let i=0;const g=id=>document.getElementById(id);
+function r(){const p=P[i];g('art').className=p[0]=='PHOTO'?'':'art';g('art').innerHTML=p[0]=='PHOTO'?'<img alt="The two of us" src="Snapchat-792365753.jpg">':p[0];g('h').textContent=p[1];g('t').textContent=p[2];g('n').textContent=p[3]||'Next';g('b').disabled=!i;
+clearInterval(window.fw);if(p[0]=='PHOTO'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const boom=()=>{const x=Math.random()*innerWidth,y=Math.random()*innerHeight*.7,c=['#ff2d55','#1f3fd1','#ffffff','#00e676','#d500f9','#ff6d00'][Math.random()*6|0];for(let j=0;j<60;j++){const d=document.createElement('i'),a=j/60*6.283,R=(j%2?190:110);d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:10px;height:10px;border-radius:50%;background:${c};box-shadow:0 0 12px 4px ${c};pointer-events:none`;document.body.append(d);d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*R}px,${Math.sin(a)*R+70}px) scale(.3)`,opacity:0}],{duration:1600,easing:'ease-out'}).onfinish=()=>d.remove()}};boom();boom();boom();window.fw=setInterval(()=>{boom();boom()},600)}
+if(p[0]=='🎁'){const C=['One full day without me annoying you (terms apply).','The last slice of pizza is yours. Just once!','One free win at Atari. I will pretend to be sad.','One cup of tea made by Amira, no complaining.'];let k=0;const o=document.createElement('button');o.textContent='Open the gift 🎁';o.onclick=()=>{g('t').textContent='Coupon: '+C[k++%C.length];o.textContent='Another one!'};g('art').append(document.createElement('br'),o)}}
+g('n').onclick=()=>{i=(i+1)%P.length;r()};g('b').onclick=()=>{i--;r()};r();
+</script></body></html>
